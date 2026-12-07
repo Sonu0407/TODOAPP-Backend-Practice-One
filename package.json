@@ -1,0 +1,25 @@
+{
+  "name": "backend-practice-one",
+  "version": "1.0.0",
+  "description": "I am practicing backend and building a todo app production level.",
+  "keywords": [
+    "Backend",
+    "todoapp",
+    "production"
+  ],
+  "license": "ISC",
+  "author": "Sonu S",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.2"
+  }
+}
