@@ -1,12 +1,23 @@
 import express from "express";
+import cors from "cors";
 
 const app = express();
 
 // Basic configuration
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: true, limit: "16kb" }));
-
 app.use(express.static("public")); // understood it make accesible to public user test it http://localhost:3000/images/Rolls-Royce_image.png
+
+// CORS configurations
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN?.split(",") || "http://localhost:5173", // ?. is called Optional Chaining in JavaScript.
+    // "If CORS_ORIGIN is not null or undefined, call split(","). Otherwise, return undefined without throwing an error."
+    credentials: true,
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
