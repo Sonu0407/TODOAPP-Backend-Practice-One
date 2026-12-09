@@ -54,4 +54,9 @@ userSchema.pre("save", async function (next) {
   next();
 });
 
+userSchema.methods.isPasswordCorrect = async function (password) {
+  const isPasswordCorrectOrNot = await bcrypt.compare(password, this.password);
+  return isPasswordCorrectOrNot;
+};
+
 export const User = mongoose.model("User", userSchema);
