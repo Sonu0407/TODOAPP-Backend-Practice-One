@@ -1,6 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import crypto from "crypto"; //crypto is a built-in Node.js module for keeping data secure. it can generate random values 2. Hashing 3. Hashing with secret key 4. Encryption and decryption
 
 const userSchema = new Schema(
   {
@@ -81,6 +82,23 @@ userSchema.methods.generateRefreshToken = function () {
     process.env.REFRESH_TOKEN_SECRET,
     { expiresIn: process.env.REFRESH_TOKEN_EXPIRY },
   );
+};
+
+userSchema.methods.generateTemporaryToken = function () {
+  // generate random string using crypto
+  const unHashedToken = crypto.randomBytes(20).toString("hex"); // 0-9 and a-f Since each byte becomes 2 hexadecimal characters: 20 bytes * 2 = 40 chars.
+
+  // hashing the unHashedToken
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(unHashedToken)
+    .digest("hex");
+
+  // token expiry
+  const tokenExpiry = Date.now() + 20 * 60 * 1000; // 20 mins
+
+  // returning everything
+  return { unHashedToken, hashedToken, tokenExpiry };
 };
 
 export const User = mongoose.model("User", userSchema);
