@@ -25,8 +25,8 @@ const sendEmail = async (options) => {
     host: process.env.MAIL_TRAP_SMPT_HOST,
     port: process.env.MAIL_TRAP_SMPT_PORT,
     auth: {
-      user: MAIL_TRAP_SMPT_USERNAME,
-      pass: MAIL_TRAP_SMPT_PASSWORD,
+      user: process.env.MAIL_TRAP_SMPT_USERNAME,
+      pass: process.env.MAIL_TRAP_SMPT_PASSWORD,
     },
   });
 
