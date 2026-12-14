@@ -36,8 +36,8 @@ const userRegisterValidator = () => {
       .notEmpty()
       .withMessage("Password is required")
       .bail()
-      .isLength({ min: 15, max: 128 })
-      .withMessage("Password must be between 15 and 128 characters"),
+      .isLength({ min: 8, max: 64 })
+      .withMessage("Password must be between 8 and 64 characters"),
     body("confirm_password")
       .isString()
       .withMessage("Confirm_password must be a string")

@@ -1,8 +1,8 @@
-import { validateResult } from "express-validator";
+import { validationResult } from "express-validator";
 import { ApiError } from "../utils/api-error.js";
 
 export const validate = (req, res, next) => {
-  const errors = validateResult(req);
+  const errors = validationResult(req);
 
   if (errors.isEmpty()) {
     return next();
@@ -19,5 +19,5 @@ export const validate = (req, res, next) => {
       [err.path]: err.msg,
     }),
   );
-  throw new ApiError(422, "Recieved data is not valid"); // 422 error code is for unprocessable content
+  throw new ApiError(422, "Recieved data is not valid", extractedErrors); // 422 error code is for unprocessable content
 };
