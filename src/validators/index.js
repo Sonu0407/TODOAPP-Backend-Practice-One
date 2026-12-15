@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import validator from "validator";
 
 const userRegisterValidator = () => {
   return [
@@ -48,4 +49,34 @@ const userRegisterValidator = () => {
   ];
 };
 
-export { userRegisterValidator };
+const userLoginValidator = () => {
+  return [
+    body("identifier")
+      .isString()
+      .withMessage("Username or email must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Username or email is required")
+      .bail()
+      .customSanitizer((value) => value.toLowerCase())
+      .custom((value) => {
+        const isEmail = validator.isEmail(value);
+        const isUsername = /^[a-z0-9_]{3,30}$/.test(value);
+
+        return isEmail || isUsername;
+      })
+      .withMessage("Please enter a valid username or email address"),
+    body("password")
+      .isString()
+      .withMessage("Password must be a string")
+      .bail()
+      .notEmpty()
+      .withMessage("Password is required")
+      .bail()
+      .isLength({ min: 8, max: 64 })
+      .withMessage("Password must be between 8 and 64 characters"),
+  ];
+};
+
+export { userRegisterValidator, userLoginValidator };
