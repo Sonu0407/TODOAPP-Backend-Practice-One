@@ -118,7 +118,7 @@ const login = asyncHandler(async (req, res) => {
     );
 });
 
-const logout = asyncHandler(async (req, res) => {
+const logoutUser = asyncHandler(async (req, res) => {
   await User.findByIdAndUpdate(req.user._id, {
     $unset: {
       refreshToken: 1,
@@ -137,4 +137,4 @@ const logout = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, {}, "User logged out"));
 });
 
-export { registerUser, login, logout };
+export { registerUser, login, logoutUser };
