@@ -113,7 +113,7 @@ const login = asyncHandler(async (req, res) => {
       new ApiResponse(
         200,
         { user: loggedInUser, accessToken, refreshToken }, // in production you have to return the loggedInUser only no accessToken or refreshToken now in development is ok to have.
-        "User login successful",
+        "User logged in successfully",
       ),
     );
 });
