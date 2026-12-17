@@ -3,6 +3,7 @@ import { asyncHandler } from "../utils/async-handler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
 import { emailVerificationMailGenContent, sendEmail } from "../utils/mail.js";
+import crypto from "crypto";
 
 const generateAccessTokenAndRefreshToken = async (userId) => {
   try {
@@ -152,7 +153,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
 
   //hash the token
   const hashedVerificationToken = crypto
-    .create("sha256")
+    .createHash("sha256")
     .update(verificationToken)
     .digest("hex");
 
