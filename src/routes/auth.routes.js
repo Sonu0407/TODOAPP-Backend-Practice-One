@@ -5,6 +5,7 @@ import {
   logoutUser,
   getCurrentUser,
   verifyEmail,
+  resendEmailVerification,
 } from "../controllers/auth.controllers.js";
 import { validate } from "../middlewares/validator.middleware.js";
 import {
@@ -23,5 +24,8 @@ router.route("/verify-email/:verificationToken").get(verifyEmail);
 // protected routes
 router.route("/logout").post(verifyJWT, logoutUser);
 router.route("/current-user").post(verifyJWT, getCurrentUser);
+router
+  .route("/resend-email-verification")
+  .post(verifyJWT, resendEmailVerification);
 
 export default router;
