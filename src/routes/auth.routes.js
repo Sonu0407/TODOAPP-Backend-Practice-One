@@ -6,6 +6,7 @@ import {
   getCurrentUser,
   verifyEmail,
   resendEmailVerification,
+  refreshAccessToken,
 } from "../controllers/auth.controllers.js";
 import { validate } from "../middlewares/validator.middleware.js";
 import {
@@ -20,6 +21,7 @@ router.route("/register").post(userRegisterValidator(), validate, registerUser);
 // first collect the errors -> send it to validate if there are or it will throw errors to user or else go to next function which in this case it is registerUser
 router.route("/login").post(userLoginValidator(), validate, login);
 router.route("/verify-email/:verificationToken").get(verifyEmail);
+router.route("/refresh-token").post(refreshAccessToken); // test it.
 
 // protected routes
 router.route("/logout").post(verifyJWT, logoutUser);
