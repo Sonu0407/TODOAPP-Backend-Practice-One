@@ -79,4 +79,63 @@ const userLoginValidator = () => {
   ];
 };
 
-export { userRegisterValidator, userLoginValidator };
+const userForgotPasswordValidator = () => {
+  return [
+    body("email")
+      .isString()
+      .withMessage("Email must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Email is required")
+      .bail()
+      .isEmail()
+      .withMessage("Email is invalid")
+      .customSanitizer((value) => value.toLowerCase()),
+  ];
+};
+
+const userResetForgotPasswordValidator = () => {
+  return [
+    body("newPassword")
+      .isString()
+      .withMessage("Password must be string")
+      .bail()
+      .notEmpty()
+      .withMessage("Password is required")
+      .bail()
+      .isLength({ min: 8, max: 64 })
+      .withMessage("Password must be between 8 and 64 characters"),
+  ];
+};
+
+const userChangeCurrentPasswordValidator = () => {
+  return [
+    body("oldPassword")
+      .isString()
+      .withMessage("Password must be string")
+      .bail()
+      .notEmpty()
+      .withMessage("Password is required")
+      .bail()
+      .isLength({ min: 8, max: 64 })
+      .withMessage("Password must be between 8 and 64 characters"),
+    body("newPassword")
+      .isString()
+      .withMessage("Password must be string")
+      .bail()
+      .notEmpty()
+      .withMessage("Password is required")
+      .bail()
+      .isLength({ min: 8, max: 64 })
+      .withMessage("Password must be between 8 and 64 characters"),
+  ];
+};
+
+export {
+  userRegisterValidator,
+  userLoginValidator,
+  userForgotPasswordValidator,
+  userResetForgotPasswordValidator, // set route test it
+  userChangeCurrentPasswordValidator, // set route test it
+};
