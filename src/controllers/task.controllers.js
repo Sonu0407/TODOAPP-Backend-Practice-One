@@ -4,15 +4,88 @@ import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
 import { TodoList } from "../models/todolist.models.js";
 import { Task } from "../models/task.models.js";
+import mongoose from "mongoose";
 
 const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
-  // TODO
+  const { todoListId } = req.params;
+
+  const todoList = await TodoList.findOne({
+    _id: todoListId,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  const tasks = await Task.aggregate([
+    {
+      // stage 01
+      $match: {
+        todolist: todoList._id,
+      },
+    },
+    {
+      // stage 02
+      $lookup: {
+        from: "subtasks",
+        localField: "_id",
+        foreignField: "task",
+        as: "subtasks",
+      },
+    },
+    {
+      // stage 03
+      $addFields: {
+        totalSubTasks: {
+          $size: "$subtasks",
+        },
+        completedSubTasks: {
+          $size: {
+            $filter: {
+              input: "$subtasks",
+              as: "st",
+              cond: { $eq: ["$$st.isCompleted", true] },
+            },
+          },
+        },
+      },
+    },
+    {
+      // stage 04
+      $project: {
+        title: 1,
+        description: 1,
+        status: 1,
+        priority: 1,
+        dueDate: 1,
+        attactments: 1,
+        totalSubTasks: 1,
+        completedSubTasks: 1,
+        createdAt: 1,
+      },
+    },
+    {
+      // stage 05
+      $sort: {
+        createdAt: -1,
+      },
+    },
+  ]);
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, tasks, "Fetched tasks successfully"));
 });
 
 const createTask = asyncHandler(async (req, res) => {
   const { title, description, status, priority, dueDate, attactments } =
     req.body;
   const { todoListId } = req.params;
+
+  if (!mongoose.isValidObjectId(todoListId)) {
+    throw new ApiError(400, "Invalid TodoListId");
+  }
 
   const todolist = await TodoList.findOne({
     _id: todoListId,
@@ -39,7 +112,30 @@ const createTask = asyncHandler(async (req, res) => {
 });
 
 const getTaskById = asyncHandler(async (req, res) => {
-  // TODO
+  const { taskId } = req.params;
+
+  if (!mongoose.isValidObjectId(taskId)) {
+    throw new ApiError(400, "Invalid Task Id");
+  }
+
+  const task = await Task.findById(taskId);
+
+  if (!task) {
+    throw new ApiError(404, "Task not found");
+  }
+
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, task, "Task fetched successfully"));
 });
 
 const updateTaskById = asyncHandler(async (req, res) => {
