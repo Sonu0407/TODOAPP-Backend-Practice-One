@@ -1,4 +1,3 @@
-import { User } from "../models/user.models.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
@@ -6,24 +5,47 @@ import { TodoList } from "../models/todolist.models.js";
 import mongoose from "mongoose";
 
 const getAllTodoList = asyncHandler(async (req, res) => {
-  // TODO
+  const todolists = await TodoList.find({
+    createdBy: req.user.id,
+  }).sort({ createdAt: -1 });
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, todolists, "TodoLists fetched successfully"));
 });
 
 const createTodoList = asyncHandler(async (req, res) => {
   const { title } = req.body;
 
-  const todolist = await TodoList.create({
+  const todoList = await TodoList.create({
     title,
     createdBy: req.user.id,
   });
 
   return res
     .status(201)
-    .json(new ApiResponse(201, todolist, "TodoList created successfully"));
+    .json(new ApiResponse(201, todoList, "TodoList created successfully"));
 });
 
 const getTodoListById = asyncHandler(async (req, res) => {
-  // TODO
+  const { todoListId } = req.params;
+
+  if (!mongoose.isValidObjectId(todoListId)) {
+    throw new ApiError(400, "Invalid TodoListId");
+  }
+
+  const todoList = await TodoList.findOne({
+    _id: todoListId,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, todoList, "Fetched todoList successfully"));
 });
 
 const updateTodoListById = asyncHandler(async (req, res) => {

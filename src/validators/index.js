@@ -132,10 +132,48 @@ const userChangeCurrentPasswordValidator = () => {
   ];
 };
 
+const userCreateTodoList = () => {
+  return [
+    body("title")
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+  ];
+};
+
+const userUpdateTodoList = () => {
+  return [
+    body("title")
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+  ];
+};
+
 export {
   userRegisterValidator,
   userLoginValidator,
   userForgotPasswordValidator,
   userResetForgotPasswordValidator, // set route test it
   userChangeCurrentPasswordValidator, // set route test it
+  userCreateTodoList,
+  userUpdateTodoList,
 };
