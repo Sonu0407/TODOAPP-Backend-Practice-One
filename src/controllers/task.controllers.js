@@ -14,7 +14,10 @@ const createTask = asyncHandler(async (req, res) => {
     req.body;
   const { todoListId } = req.params;
 
-  const todolist = await TodoList.findById(todoListId);
+  const todolist = await TodoList.findOne({
+    _id: todoListId,
+    createdBy: req.user?.id,
+  });
 
   if (!todolist) {
     throw new ApiError(404, "TodoList not found");
@@ -32,7 +35,7 @@ const createTask = asyncHandler(async (req, res) => {
 
   return res
     .status(201)
-    .json(new ApiResponse(200, task, "Task created successfully"));
+    .json(new ApiResponse(201, task, "Task created successfully"));
 });
 
 const getTaskById = asyncHandler(async (req, res) => {
@@ -44,36 +47,54 @@ const updateTaskById = asyncHandler(async (req, res) => {
     req.body;
   const { taskId } = req.params;
 
-  const task = await Task.findByIdAndUpdate(
-    taskId,
-    {
-      title,
-      description,
-      status,
-      priority,
-      dueDate,
-      attactments,
-    },
-    { new: true },
-  );
+  const task = await Task.findById(taskId);
 
   if (!task) {
     throw new ApiError(404, "Task not found");
   }
 
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  task.title = title;
+  task.description = description;
+  task.status = status;
+  task.priority = priority;
+  task.dueDate = dueDate;
+  task.attactments = attactments;
+
+  await task.save();
+
   return res
-    .status(201)
+    .status(200)
     .json(new ApiResponse(200, task, "Task updated successfully"));
 });
 
 const deleteTaskById = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
 
-  const task = await Task.findByIdAndDelete(taskId);
+  const task = await Task.findById(taskId);
 
   if (!task) {
     throw new ApiError(404, "Task not found");
   }
+
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  await task.deleteOne();
 
   return res
     .status(200)

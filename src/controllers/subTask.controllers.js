@@ -20,8 +20,17 @@ const createSubTask = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Task not found");
   }
 
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
   const subTask = await SubTask.create({
-    task,
+    task: task._id,
     title,
   });
 
@@ -32,35 +41,73 @@ const createSubTask = asyncHandler(async (req, res) => {
 
 const updateSubTaskById = asyncHandler(async (req, res) => {
   const { subTaskId } = req.params;
-  const { title } = req.body;
+  const { title, isCompleted } = req.body;
 
-  const subTask = await SubTask.findByIdAndUpdate(
-    subTaskId,
-    {
-      title,
-    },
-    {
-      new: true,
-    },
-  );
+  const subTask = await SubTask.findById(subTaskId);
 
   if (!subTask) {
     throw new ApiError(404, "SubTask not found");
   }
 
+  const task = await Task.findOne({
+    _id: subTask.task,
+  });
+
+  if (!task) {
+    throw new ApiError(404, "Task not found");
+  }
+
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  if (title !== undefined) {
+    subTask.title = title;
+  }
+
+  if (isCompleted !== undefined) {
+    subTask.isCompleted = isCompleted;
+  }
+
+  await subTask.save();
+
   return res
-    .status(201)
-    .json(new ApiResponse(201, subTask, "SubTask updated successfully"));
+    .status(200)
+    .json(new ApiResponse(200, subTask, "SubTask updated successfully"));
 });
 
 const deleteSubTaskById = asyncHandler(async (req, res) => {
   const { subTaskId } = req.params;
 
-  const subTask = await SubTask.findByIdAndDelete(subTaskId);
+  const subTask = await SubTask.findById(subTaskId);
 
   if (!subTask) {
     throw new ApiError(404, "SubTask not found");
   }
+
+  const task = await Task.findOne({
+    _id: subTask.task,
+  });
+
+  if (!task) {
+    throw new ApiError(404, "Task not found");
+  }
+
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  await subTask.deleteOne();
 
   return res
     .status(200)

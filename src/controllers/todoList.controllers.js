@@ -14,12 +14,12 @@ const createTodoList = asyncHandler(async (req, res) => {
 
   const todolist = await TodoList.create({
     title,
-    createdBy: mongoose.Types.ObjectId(req.user?.id),
+    createdBy: req.user.id,
   });
 
   return res
     .status(201)
-    .json(new ApiResponse(200, todolist, "TodoList created successfully"));
+    .json(new ApiResponse(201, todolist, "TodoList created successfully"));
 });
 
 const getTodoListById = asyncHandler(async (req, res) => {
@@ -30,27 +30,30 @@ const updateTodoListById = asyncHandler(async (req, res) => {
   const { title } = req.body;
   const { todoListId } = req.params;
 
-  const todolist = await TodoList.findByIdAndUpdate(
-    todoListId,
-    {
-      title,
-    },
-    { new: true },
-  );
+  const todolist = await TodoList.findOne({
+    _id: todoListId,
+    createdBy: req.user.id,
+  });
 
   if (!todolist) {
     throw new ApiError(404, "TodoList not found");
   }
 
+  todolist.title = title;
+  await todolist.save();
+
   return res
-    .status(201)
+    .status(200)
     .json(new ApiResponse(200, todolist, "TodoList updated successfully"));
 });
 
 const deleteTodoListById = asyncHandler(async (req, res) => {
   const { todoListId } = req.params;
 
-  const todolist = await TodoList.findByIdAndDelete(todoListId);
+  const todolist = await TodoList.findOneAndDelete({
+    _id: todoListId,
+    createdBy: req.user.id,
+  });
 
   if (!todolist) {
     throw new ApiError(404, "TodoList not found");

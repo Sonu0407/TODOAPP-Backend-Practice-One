@@ -5,7 +5,7 @@ const todoListNoteSchema = new Schema(
     todolist: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "TodoList",
-      require: true,
+      required: true,
     },
     content: {
       type: String,
