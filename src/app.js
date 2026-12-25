@@ -28,7 +28,7 @@ import todoListRouter from "./routes/todoList.routes.js";
 
 app.use("/api/v1/healthCheck", healthCheckRouter);
 app.use("/api/v1/auth", authRouter);
-app.use("/api/v1/todoList", todoListRouter);
+app.use("/api/v1/todoLists", todoListRouter);
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
 

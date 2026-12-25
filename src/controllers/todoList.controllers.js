@@ -7,7 +7,7 @@ import mongoose from "mongoose";
 const getAllTodoList = asyncHandler(async (req, res) => {
   const todolists = await TodoList.find({
     createdBy: req.user.id,
-  }).sort({ createdAt: -1 });
+  });
 
   return res
     .status(200)
@@ -52,6 +52,10 @@ const updateTodoListById = asyncHandler(async (req, res) => {
   const { title } = req.body;
   const { todoListId } = req.params;
 
+  if (!mongoose.isValidObjectId(todoListId)) {
+    throw new ApiError(400, "Invalid TodoListId");
+  }
+
   const todolist = await TodoList.findOne({
     _id: todoListId,
     createdBy: req.user.id,
@@ -71,6 +75,10 @@ const updateTodoListById = asyncHandler(async (req, res) => {
 
 const deleteTodoListById = asyncHandler(async (req, res) => {
   const { todoListId } = req.params;
+
+  if (!mongoose.isValidObjectId(todoListId)) {
+    throw new ApiError(400, "Invalid TodoListId");
+  }
 
   const todolist = await TodoList.findOneAndDelete({
     _id: todoListId,
