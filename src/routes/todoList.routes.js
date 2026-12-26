@@ -1,4 +1,4 @@
-import Router from "express";
+import { Router } from "express";
 import {
   createTodoList,
   deleteTodoListById,
@@ -8,7 +8,10 @@ import {
 } from "../controllers/todoList.controllers.js";
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 import { validate } from "../middlewares/validator.middleware.js";
-import { userCreateTodoList, userUpdateTodoList } from "../validators/index.js";
+import {
+  userCreateTodoListValidator,
+  userUpdateTodoListValidator,
+} from "../validators/index.js";
 
 const router = Router();
 
@@ -16,11 +19,16 @@ const router = Router();
 router.route("/").get(verifyJWT, getAllTodoList);
 router
   .route("/")
-  .post(verifyJWT, userCreateTodoList(), validate, createTodoList);
+  .post(verifyJWT, userCreateTodoListValidator(), validate, createTodoList);
 router.route("/:todoListId").get(verifyJWT, getTodoListById);
 router
   .route("/:todoListId")
-  .patch(verifyJWT, userUpdateTodoList(), validate, updateTodoListById);
+  .patch(
+    verifyJWT,
+    userUpdateTodoListValidator(),
+    validate,
+    updateTodoListById,
+  );
 router.route("/:todoListId").delete(verifyJWT, deleteTodoListById);
 
 export default router;

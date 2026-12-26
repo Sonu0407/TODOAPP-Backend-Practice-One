@@ -1,5 +1,9 @@
 import { body } from "express-validator";
 import validator from "validator";
+import {
+  AvailableTaskPriorities,
+  AvailableTaskStatuses,
+} from "../utils/constants.js";
 
 const userRegisterValidator = () => {
   return [
@@ -132,7 +136,7 @@ const userChangeCurrentPasswordValidator = () => {
   ];
 };
 
-const userCreateTodoList = () => {
+const userCreateTodoListValidator = () => {
   return [
     body("title")
       .isString()
@@ -150,7 +154,7 @@ const userCreateTodoList = () => {
   ];
 };
 
-const userUpdateTodoList = () => {
+const userUpdateTodoListValidator = () => {
   return [
     body("title")
       .isString()
@@ -167,13 +171,155 @@ const userUpdateTodoList = () => {
       ),
   ];
 };
+
+const userCreateTaskValidator = () => {
+  return [
+    body("title")
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+    body("description")
+      .optional()
+      .isString()
+      .withMessage("Description must be in string")
+      .bail()
+      .trim()
+      .isLength({ max: 1000 })
+      .withMessage("Description must be at most 1000 characters"),
+    body("status")
+      .optional()
+      .isString()
+      .withMessage("Status must be a string")
+      .bail()
+      .trim()
+      .isIn(AvailableTaskStatuses)
+      .withMessage(
+        `Status must be one of: ${AvailableTaskStatuses.join(", ")}`,
+      ),
+    body("priority")
+      .optional()
+      .isString()
+      .withMessage("Priority must be a string")
+      .bail()
+      .trim()
+      .isIn(AvailableTaskPriorities)
+      .withMessage(
+        `Status must be one of: ${AvailableTaskPriorities.join(", ")}`,
+      ),
+    body("dueDate")
+      .optional({ values: null })
+      .isISO8601()
+      .withMessage("Due date must be a valid ISO date (e.g. 2026-12-28)")
+      .toDate(),
+    body("attactments")
+      .optional()
+      .isArray({ max: 10 })
+      .withMessage("Attactments must be an array with at most 10 items"),
+    body("attactments.*.url")
+      .isURL()
+      .withMessage("Each attactment must have a valid URL"),
+    body("attactments.*.mimeType")
+      .isString()
+      .withMessage("Attactment mimeType must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Attractment mimeType is required"),
+    body("attactments.*.size")
+      .isFloat({ min: 0 })
+      .withMessage("Attachment size must be a non-negative number")
+      .toFloat(),
+  ];
+};
+
+const userUpdateTaskValidator = () => {
+  return [
+    body("title")
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+    body("description")
+      .optional()
+      .isString()
+      .withMessage("Description must be in string")
+      .bail()
+      .trim()
+      .isLength({ max: 1000 })
+      .withMessage("Description must be at most 1000 characters"),
+    body("status")
+      .optional()
+      .isString()
+      .withMessage("Status must be a string")
+      .bail()
+      .trim()
+      .isIn(AvailableTaskStatuses)
+      .withMessage(
+        `Status must be one of: ${AvailableTaskStatuses.join(", ")}`,
+      ),
+    body("priority")
+      .optional()
+      .isString()
+      .withMessage("Priority must be a string")
+      .bail()
+      .trim()
+      .isIn(AvailableTaskPriorities)
+      .withMessage(
+        `Status must be one of: ${AvailableTaskPriorities.join(", ")}`,
+      ),
+    body("dueDate")
+      .optional({ values: null })
+      .isISO8601()
+      .withMessage("Due date must be a valid ISO date (e.g. 2026-12-28)")
+      .toDate(),
+    body("attactments")
+      .optional()
+      .isArray({ max: 10 })
+      .withMessage("Attactments must be an array with at most 10 items"),
+    body("attactments.*.url")
+      .isURL()
+      .withMessage("Each attactment must have a valid URL"),
+    body("attactments.*.mimeType")
+      .isString()
+      .withMessage("Attactment mimeType must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Attractment mimeType is required"),
+    body("attactments.*.size")
+      .isFloat({ min: 0 })
+      .withMessage("Attachment size must be a non-negative number")
+      .toFloat(),
+  ];
+};
+
+// import and routes and start testing
 
 export {
   userRegisterValidator,
   userLoginValidator,
   userForgotPasswordValidator,
-  userResetForgotPasswordValidator, // set route test it
-  userChangeCurrentPasswordValidator, // set route test it
-  userCreateTodoList,
-  userUpdateTodoList,
+  userResetForgotPasswordValidator,
+  userChangeCurrentPasswordValidator,
+  userCreateTodoListValidator,
+  userUpdateTodoListValidator,
+  userCreateTaskValidator,
+  userUpdateTaskValidator,
 };
