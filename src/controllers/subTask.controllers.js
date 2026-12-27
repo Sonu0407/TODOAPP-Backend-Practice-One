@@ -5,14 +5,46 @@ import { ApiError } from "../utils/api-error.js";
 import { TodoList } from "../models/todolist.models.js";
 import { Task } from "../models/task.models.js";
 import { SubTask } from "../models/subtask.models.js";
+import mongoose from "mongoose";
 
 const getAllSubTasksByTasks = asyncHandler(async (req, res) => {
-  // TODO
+  const { taskId } = req.params;
+
+  if (!mongoose.isValidObjectId(taskId)) {
+    throw new ApiError(400, "Invalid task id");
+  }
+
+  const task = await Task.findById(taskId);
+
+  if (!task) {
+    throw new ApiError(404, "Task not found");
+  }
+
+  const todoList = await TodoList.findOne({
+    _id: task.todolist,
+    createdBy: req.user.id,
+  });
+
+  if (!todoList) {
+    throw new ApiError(404, "TodoList not found");
+  }
+
+  const subTasks = await SubTask.find({
+    task: taskId,
+  }).sort({ createdAt: 1 }); //oldest first
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, subTasks, "Sub tasks fetched successfully"));
 });
 
 const createSubTask = asyncHandler(async (req, res) => {
   const { title } = req.body;
   const { taskId } = req.params;
+
+  if (!mongoose.isValidObjectId(taskId)) {
+    throw new ApiError(400, "Invalid task id");
+  }
 
   const task = await Task.findById(taskId);
 
@@ -42,6 +74,10 @@ const createSubTask = asyncHandler(async (req, res) => {
 const updateSubTaskById = asyncHandler(async (req, res) => {
   const { subTaskId } = req.params;
   const { title, isCompleted } = req.body;
+
+  if (!mongoose.isValidObjectId(subTaskId)) {
+    throw new ApiError(400, "Invalid task id");
+  }
 
   const subTask = await SubTask.findById(subTaskId);
 
@@ -83,6 +119,10 @@ const updateSubTaskById = asyncHandler(async (req, res) => {
 
 const deleteSubTaskById = asyncHandler(async (req, res) => {
   const { subTaskId } = req.params;
+
+  if (!mongoose.isValidObjectId(subTaskId)) {
+    throw new ApiError(400, "Invalid task id");
+  }
 
   const subTask = await SubTask.findById(subTaskId);
 

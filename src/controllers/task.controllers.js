@@ -74,7 +74,7 @@ const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
     {
       // stage 05
       $sort: {
-        createdAt: -1,
+        createdAt: -1, //newest first
       },
     },
   ]);
@@ -218,3 +218,4 @@ export {
   updateTaskById,
   deleteTaskById,
 };
+//create routes for subtask and notes and test it.
