@@ -9,10 +9,16 @@ import mongoose from "mongoose";
 const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
   const { todoListId } = req.params;
 
+  if (!mongoose.isValidObjectId(todoListId)) {
+    throw new ApiError(400, "Invalid TodoListId");
+  }
+
   const todoList = await TodoList.findOne({
     _id: todoListId,
     createdBy: req.user.id,
   });
+
+  console.log("Come here");
 
   if (!todoList) {
     throw new ApiError(404, "TodoList not found");
@@ -143,6 +149,10 @@ const updateTaskById = asyncHandler(async (req, res) => {
     req.body;
   const { taskId } = req.params;
 
+  if (!mongoose.isValidObjectId(taskId)) {
+    throw new ApiError(400, "Invalid Task Id");
+  }
+
   const task = await Task.findById(taskId);
 
   if (!task) {
@@ -174,6 +184,10 @@ const updateTaskById = asyncHandler(async (req, res) => {
 
 const deleteTaskById = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
+
+  if (!mongoose.isValidObjectId(taskId)) {
+    throw new ApiError(400, "Invalid Task Id");
+  }
 
   const task = await Task.findById(taskId);
 

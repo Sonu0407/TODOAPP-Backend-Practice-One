@@ -213,7 +213,7 @@ const userCreateTaskValidator = () => {
       .trim()
       .isIn(AvailableTaskPriorities)
       .withMessage(
-        `Status must be one of: ${AvailableTaskPriorities.join(", ")}`,
+        `Priority must be one of: ${AvailableTaskPriorities.join(", ")}`,
       ),
     body("dueDate")
       .optional({ values: null })

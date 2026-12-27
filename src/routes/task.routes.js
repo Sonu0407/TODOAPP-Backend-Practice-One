@@ -15,7 +15,7 @@ import { validate } from "../middlewares/validator.middleware.js";
 
 const router = Router();
 
-router.route("/:todoListId").get(verifyJWT, getAllTasksByTodoLists);
+router.route("/todolist/:todoListId").get(verifyJWT, getAllTasksByTodoLists);
 router
   .route("/:todoListId")
   .post(verifyJWT, userCreateTaskValidator(), validate, createTask);
