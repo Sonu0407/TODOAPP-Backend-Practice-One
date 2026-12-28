@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import validator from "validator";
+import validator, { isBoolean } from "validator";
 import {
   AvailableTaskPriorities,
   AvailableTaskStatuses,
@@ -310,7 +310,48 @@ const userUpdateTaskValidator = () => {
   ];
 };
 
-// import and routes and start testing
+const userCreateSubTaskValidator = () => {
+  return [
+    body("title")
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+  ];
+};
+
+const userUpdateSubTaskValidator = () => {
+  return [
+    body("title")
+      .optional()
+      .isString()
+      .withMessage("Title must be in string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Title is required")
+      .bail()
+      .isLength({ max: 100 })
+      .withMessage("Title must be at most 100 characters")
+      .customSanitizer(
+        (value) => value.charAt(0).toUpperCase() + value.slice(1),
+      ),
+    body("isCompleted")
+      .optional()
+      .isBoolean({ strict: true })
+      .withMessage("isCompleted must be a boolean"),
+  ];
+};
+
+// TODO: export validators and create routes for subTasks and test it.
 
 export {
   userRegisterValidator,
