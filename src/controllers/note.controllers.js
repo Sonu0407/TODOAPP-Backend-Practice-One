@@ -4,7 +4,6 @@ import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
 import { TodoListNote } from "../models/note.models.js";
 import mongoose from "mongoose";
-import { User } from "../models/user.models.js";
 
 const getAllNotesByTodoLists = asyncHandler(async (req, res) => {
   const { todoListId } = req.params;
@@ -96,7 +95,7 @@ const updateNoteById = asyncHandler(async (req, res) => {
   const { todoListNoteId } = req.params;
 
   if (!mongoose.isValidObjectId(todoListNoteId)) {
-    throw new ApiError(400, "Invalid TodoList Id");
+    throw new ApiError(400, "Invalid todoListNoteId");
   }
 
   const todoListNote = await TodoListNote.findById(todoListNoteId);
@@ -128,7 +127,7 @@ const deleteNoteById = asyncHandler(async (req, res) => {
   const { todoListNoteId } = req.params;
 
   if (!mongoose.isValidObjectId(todoListNoteId)) {
-    throw new ApiError(400, "Invalid TodoList Id");
+    throw new ApiError(400, "Invalid todoListNoteId");
   }
 
   const todoListNote = await TodoListNote.findById(todoListNoteId);

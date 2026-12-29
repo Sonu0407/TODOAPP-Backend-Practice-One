@@ -351,7 +351,35 @@ const userUpdateSubTaskValidator = () => {
   ];
 };
 
-// TODO: export validators and create routes for subTasks and test it.
+const userCreateTodoListNote = () => {
+  return [
+    body("content")
+      .isString()
+      .withMessage("Content must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Content is required")
+      .bail()
+      .isLength({ max: 2000 })
+      .withMessage("Content must be at most 2000 characters"),
+  ];
+};
+
+const userUpdateTodoListNote = () => {
+  return [
+    body("content")
+      .isString()
+      .withMessage("Content must be a string")
+      .bail()
+      .trim()
+      .notEmpty()
+      .withMessage("Content is required")
+      .bail()
+      .isLength({ max: 2000 })
+      .withMessage("Content must be at most 2000 characters"),
+  ];
+};
 
 export {
   userRegisterValidator,
@@ -365,4 +393,6 @@ export {
   userUpdateTaskValidator,
   userCreateSubTaskValidator,
   userUpdateSubTaskValidator,
+  userCreateTodoListNote,
+  userUpdateTodoListNote,
 };

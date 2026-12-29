@@ -27,12 +27,14 @@ import authRouter from "./routes/auth.routes.js";
 import todoListRouter from "./routes/todoList.routes.js";
 import taskRouter from "./routes/task.routes.js";
 import subTaskRouter from "./routes/subTask.routes.js";
+import noteRouter from "./routes/note.routes.js";
 
 app.use("/api/v1/healthCheck", healthCheckRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/todoLists", todoListRouter);
 app.use("/api/v1/tasks", taskRouter);
 app.use("/api/v1/sub-tasks", subTaskRouter);
+app.use("/api/v1/notes", noteRouter);
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
 
