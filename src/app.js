@@ -32,7 +32,7 @@ app.use("/api/v1/healthCheck", healthCheckRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/todoLists", todoListRouter);
 app.use("/api/v1/tasks", taskRouter);
-app.use("/api/v1/subTasks", subTaskRouter);
+app.use("/api/v1/sub-tasks", subTaskRouter);
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
 

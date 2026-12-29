@@ -76,7 +76,7 @@ const updateSubTaskById = asyncHandler(async (req, res) => {
   const { title, isCompleted } = req.body;
 
   if (!mongoose.isValidObjectId(subTaskId)) {
-    throw new ApiError(400, "Invalid task id");
+    throw new ApiError(400, "Invalid sub task id");
   }
 
   const subTask = await SubTask.findById(subTaskId);
@@ -121,7 +121,7 @@ const deleteSubTaskById = asyncHandler(async (req, res) => {
   const { subTaskId } = req.params;
 
   if (!mongoose.isValidObjectId(subTaskId)) {
-    throw new ApiError(400, "Invalid task id");
+    throw new ApiError(400, "Invalid sub task id");
   }
 
   const subTask = await SubTask.findById(subTaskId);

@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import validator, { isBoolean } from "validator";
+import validator from "validator";
 import {
   AvailableTaskPriorities,
   AvailableTaskStatuses,
@@ -363,4 +363,6 @@ export {
   userUpdateTodoListValidator,
   userCreateTaskValidator,
   userUpdateTaskValidator,
+  userCreateSubTaskValidator,
+  userUpdateSubTaskValidator,
 };
