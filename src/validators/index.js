@@ -233,7 +233,7 @@ const userCreateTaskValidator = () => {
       .bail()
       .trim()
       .notEmpty()
-      .withMessage("Attractment mimeType is required"),
+      .withMessage("Attactment mimeType is required"),
     body("attactments.*.size")
       .isFloat({ min: 0 })
       .withMessage("Attachment size must be a non-negative number")

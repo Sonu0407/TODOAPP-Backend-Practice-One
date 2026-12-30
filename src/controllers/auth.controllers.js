@@ -17,7 +17,7 @@ const generateAccessTokenAndRefreshToken = async (userId) => {
     const refreshToken = user.generateRefreshToken();
 
     user.refreshToken = refreshToken;
-    user.save({ validateBeforeSave: false });
+    await user.save({ validateBeforeSave: false });
     return { accessToken, refreshToken };
   } catch (error) {
     throw new ApiError(500, "User with email or username already exists.", []);
@@ -153,7 +153,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
   const { verificationToken } = req.params;
 
   if (!verificationToken) {
-    return new ApiError(400, "Email verification token is missing");
+    throw new ApiError(400, "Email verification token is missing");
   }
 
   //hash the token
@@ -169,7 +169,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
   });
 
   if (!user) {
-    return new ApiError(400, "Token is invalid or expired");
+    throw new ApiError(400, "Token is invalid or expired");
   }
 
   //undefined them to security reasons
@@ -177,7 +177,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
   user.emailVerificationExpiry = undefined;
 
   user.isEmailVerified = true;
-  user.save({ validateBeforeSave: false });
+  await user.save({ validateBeforeSave: false });
 
   return res.status(200).json(
     new ApiResponse(

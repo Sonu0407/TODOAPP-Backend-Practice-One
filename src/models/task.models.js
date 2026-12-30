@@ -36,7 +36,7 @@ const taskSchema = new Schema(
       type: Date,
       default: null,
     },
-    attactments: {
+    attachments: {
       type: [
         {
           url: String,

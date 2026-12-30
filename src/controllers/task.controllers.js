@@ -1,4 +1,3 @@
-import { User } from "../models/user.models.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
@@ -17,8 +16,6 @@ const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
     _id: todoListId,
     createdBy: req.user.id,
   });
-
-  console.log("Come here");
 
   if (!todoList) {
     throw new ApiError(404, "TodoList not found");
@@ -65,7 +62,7 @@ const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
         status: 1,
         priority: 1,
         dueDate: 1,
-        attactments: 1,
+        attachments: 1,
         totalSubTasks: 1,
         completedSubTasks: 1,
         createdAt: 1,
@@ -85,7 +82,7 @@ const getAllTasksByTodoLists = asyncHandler(async (req, res) => {
 });
 
 const createTask = asyncHandler(async (req, res) => {
-  const { title, description, status, priority, dueDate, attactments } =
+  const { title, description, status, priority, dueDate, attachments } =
     req.body;
   const { todoListId } = req.params;
 
@@ -109,7 +106,7 @@ const createTask = asyncHandler(async (req, res) => {
     status,
     priority,
     dueDate,
-    attactments,
+    attachments,
   });
 
   return res
@@ -145,7 +142,7 @@ const getTaskById = asyncHandler(async (req, res) => {
 });
 
 const updateTaskById = asyncHandler(async (req, res) => {
-  const { title, description, status, priority, dueDate, attactments } =
+  const { title, description, status, priority, dueDate, attachments } =
     req.body;
   const { taskId } = req.params;
 
@@ -168,12 +165,24 @@ const updateTaskById = asyncHandler(async (req, res) => {
     throw new ApiError(404, "TodoList not found");
   }
 
-  task.title = title;
-  task.description = description;
-  task.status = status;
-  task.priority = priority;
-  task.dueDate = dueDate;
-  task.attactments = attactments;
+  if (task.title !== undefined) {
+    task.title = title;
+  }
+  if (task.description !== undefined) {
+    task.description = description;
+  }
+  if (task.status !== undefined) {
+    task.status = status;
+  }
+  if (task.priority !== undefined) {
+    task.priority = priority;
+  }
+  if (task.dueDate !== undefined) {
+    task.dueDate = dueDate;
+  }
+  if (task.attachments !== undefined) {
+    task.attachments = attachments;
+  }
 
   await task.save();
 
