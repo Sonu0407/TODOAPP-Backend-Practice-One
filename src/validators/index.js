@@ -220,21 +220,21 @@ const userCreateTaskValidator = () => {
       .isISO8601()
       .withMessage("Due date must be a valid ISO date (e.g. 2026-12-28)")
       .toDate(),
-    body("attactments")
+    body("attachments")
       .optional()
       .isArray({ max: 10 })
-      .withMessage("Attactments must be an array with at most 10 items"),
-    body("attactments.*.url")
+      .withMessage("Attachments must be an array with at most 10 items"),
+    body("attachments.*.url")
       .isURL()
-      .withMessage("Each attactment must have a valid URL"),
-    body("attactments.*.mimeType")
+      .withMessage("Each attachment must have a valid URL"),
+    body("attachments.*.mimeType")
       .isString()
-      .withMessage("Attactment mimeType must be a string")
+      .withMessage("Attachment mimeType must be a string")
       .bail()
       .trim()
       .notEmpty()
-      .withMessage("Attactment mimeType is required"),
-    body("attactments.*.size")
+      .withMessage("Attachment mimeType is required"),
+    body("attachments.*.size")
       .isFloat({ min: 0 })
       .withMessage("Attachment size must be a non-negative number")
       .toFloat(),
@@ -244,6 +244,7 @@ const userCreateTaskValidator = () => {
 const userUpdateTaskValidator = () => {
   return [
     body("title")
+      .optional()
       .isString()
       .withMessage("Title must be in string")
       .bail()
@@ -289,21 +290,21 @@ const userUpdateTaskValidator = () => {
       .isISO8601()
       .withMessage("Due date must be a valid ISO date (e.g. 2026-12-28)")
       .toDate(),
-    body("attactments")
+    body("attachments")
       .optional()
       .isArray({ max: 10 })
-      .withMessage("Attactments must be an array with at most 10 items"),
-    body("attactments.*.url")
+      .withMessage("Attachments must be an array with at most 10 items"),
+    body("attachments.*.url")
       .isURL()
-      .withMessage("Each attactment must have a valid URL"),
-    body("attactments.*.mimeType")
+      .withMessage("Each attachment must have a valid URL"),
+    body("attachments.*.mimeType")
       .isString()
-      .withMessage("Attactment mimeType must be a string")
+      .withMessage("Attachment mimeType must be a string")
       .bail()
       .trim()
       .notEmpty()
-      .withMessage("Attractment mimeType is required"),
-    body("attactments.*.size")
+      .withMessage("Attachment mimeType is required"),
+    body("attachments.*.size")
       .isFloat({ min: 0 })
       .withMessage("Attachment size must be a non-negative number")
       .toFloat(),

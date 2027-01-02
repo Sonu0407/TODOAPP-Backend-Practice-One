@@ -35,6 +35,9 @@ app.use("/api/v1/todoLists", todoListRouter);
 app.use("/api/v1/tasks", taskRouter);
 app.use("/api/v1/sub-tasks", subTaskRouter);
 app.use("/api/v1/notes", noteRouter);
+app.get("/", (req, res) => {
+  res.send("Hello, World!");
+});
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
 
@@ -43,10 +46,6 @@ app.use((err, req, res, next) => {
     message: err.message || "Something went wrong",
     errors: err.errors || [],
   });
-});
-
-app.get("/", (req, res) => {
-  res.send("Hello, World!");
 });
 
 export default app;
